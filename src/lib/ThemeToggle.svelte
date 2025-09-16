@@ -30,20 +30,3 @@
         <Moon />
     {/if}
 </button>
-
-<style>
-    button {
-        background: none;
-        border: none;
-        padding: .5rem;
-        transition: transform 1s ease;
-
-        &:hover {
-            transform: scale(1.1);
-        }
-
-        &:active {
-            transform: rotate(180deg);
-        }
-    }
-</style>

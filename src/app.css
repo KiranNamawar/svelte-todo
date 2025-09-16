@@ -11,6 +11,11 @@ button,
 textarea,
 select {
     font: inherit;
+    border: none;
+    background: none;
+    &:focus-visible {
+        outline: none;
+    }
 }
 
 img,
@@ -33,17 +38,51 @@ h6 {
     text-wrap: pretty;
 }
 
+/* Theme */
+:root {
+    color-scheme: light dark;
+    &[data-theme="dark"] {
+        color-scheme: dark;
+    }
+    &[data-theme="light"] {
+        color-scheme: light;
+    }
+
+    --primary-color: hsl(6, 42%, 52%);
+    --background-color: light-dark(rgb(200, 200, 200), rgb(20, 20, 20));
+    --surface-color: hsl(from var(--background-color) h s 40 / 0.7);
+    --text-color: light-dark(black, white);
+}
+
 /* Base */
 body {
     font-family: "Quicksand", sans-serif;
     font-weight: 400;
     font-size: 1.2rem;
     line-height: 1.5;
+    background-color: var(--background-color);
+    color: var(--text-color);
 }
 
-/* Theme */
-:root {
-    color-scheme: light dark;
-    
-    --primary-color: hsl(6, 100%, 72%);
+button {
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 10px;
+    transition: transform 1s ease;
+    &:hover {
+        transform: scale(1.1);
+    }
+    &:active {
+        transform: rotate(180deg);
+    }
+    &:focus-visible {
+        outline: solid;
+    }
+}
+
+input {
+    color: var(--text-color);
+    &::placeholder {
+        color: hsl(from var(--text-color) h s l / 0.3);
+    }
 }
